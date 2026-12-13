@@ -1,3 +1,59 @@
+@font-face {
+  font-family: 'Geist';
+  src: url('fonts/geist-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('fonts/geist-latin-wght-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('fonts/playfair-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('fonts/playfair-display-latin-wght-italic.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('fonts/newsreader-latin-wght-italic.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Mono';
+  src: url('fonts/dm-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Mono';
+  src: url('fonts/dm-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ========================================================
    Pitching 101 -- Premium Sports Editorial Design
 
@@ -394,7 +450,7 @@ h4, h5, h6 {
 
 .hero-visual svg {
   width: 100%;
-  max-width: 520px;
+  max-width: 620px;
   height: auto;
 }
 
@@ -625,7 +681,7 @@ h4, h5, h6 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1px;
-  margin: 22px 28px 0;
+  margin: 22px 16px 0;
   background: var(--card-border);
   border-radius: 10px;
   overflow: hidden;
@@ -633,7 +689,7 @@ h4, h5, h6 {
 
 .card-stat {
   background: rgba(10, 22, 40, 0.7);
-  padding: 14px 8px;
+  padding: 14px 2px;
   text-align: center;
 }
 
@@ -648,21 +704,20 @@ h4, h5, h6 {
 
 .card-stat .value {
   font-family: 'DM Mono', 'SF Mono', monospace;
-  font-size: 1.05rem;
+  font-size: clamp(.79rem, 3.55vw, .96rem);
   font-weight: 500;
   color: var(--heading);
-  letter-spacing: 0.02em;
 }
 
-.card-diagram { padding: 20px 28px 18px; display: flex; flex-direction: column; align-items: center; }
-.card-diagram svg { width: 100%; max-width: 280px; height: auto; }
+.card-diagram { padding: 18px 14px; display: flex; flex-direction: column; align-items: center; }
+.card-diagram svg { width: 100%; max-width: 390px; height: auto; background: var(--navy); border-radius: 10px; }
 
 .diagram-caption {
   margin-top: 12px;
   max-width: 280px;
   text-align: center;
   font-family: 'Newsreader', Georgia, serif;
-  font-size: 0.82rem;
+  font-size: 1.05rem;
   font-style: italic;
   color: var(--muted);
   line-height: 1.45;
@@ -1470,17 +1525,6 @@ h4, h5, h6 {
   line-height: 1.5;
 }
 
-.compare-panel .panel-trajectory {
-  margin: 12px auto;
-  width: 100%;
-  max-width: 220px;
-}
-
-.compare-panel .panel-trajectory svg {
-  width: 100%;
-  height: auto;
-}
-
 .compare-panel .when-used {
   margin-top: 12px;
   padding: 10px 14px;
@@ -1960,10 +2004,6 @@ h4, h5, h6 {
     font-size: 0.62rem;
   }
 
-  .compare-panel .panel-trajectory {
-    max-width: 180px;
-  }
-
   .sort-controls {
     gap: 8px;
   }
@@ -2004,4 +2044,78 @@ h4, h5, h6 {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
   .reveal.visible { transition: none; }
+}
+
+/* Flight diagrams */
+.flight {
+  display: block;
+  width: 100%;
+  font-family: 'Geist', system-ui, sans-serif;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flight-visible .flight-line { animation: reveal-flight 1s ease-out both; }
+  @keyframes reveal-flight {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+}
+
+.flight-lab {
+  margin: 0 auto;
+  padding: 18px;
+  background: var(--navy);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+}
+.flight-lab svg { max-width: 750px; margin: 0 auto; }
+.flight-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.flight-tools button {
+  padding: 10px 14px;
+  min-height: 44px;
+  border: 1px solid #415674;
+  border-radius: 8px;
+  font: 600 .9rem 'Geist', system-ui, sans-serif;
+  color: var(--heading);
+  background: transparent;
+  cursor: pointer;
+}
+.flight-tools button:hover { border-color: var(--clay-bright); }
+.flight-tools button[aria-pressed="true"], #replay {
+  color: var(--navy);
+  background: var(--cream, #faf3e8);
+}
+#replay { min-width: 96px; }
+#flight-time { flex: 1; min-width: 0; height: 44px; accent-color: #e6a463; cursor: pointer; }
+#flight-percent { width: 4ch; text-align: right; font-family: 'DM Mono', monospace; }
+.flight-lab figcaption {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #30435e;
+  color: var(--heading);
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+.flight-note { margin: 14px 0 24px; font-size: .86rem; color: var(--muted); }
+.compare-panel .pitch-name svg { vertical-align: middle; }
+@media (max-width: 680px) {
+  #compare .container, #arsenal .container { padding-inline: 12px; }
+  .compare-tool { padding: 12px; }
+  .compare-selectors { gap: 6px; margin-bottom: 14px; flex-direction: column; }
+  .compare-select-wrapper { width: 100%; }
+  .compare-select-wrapper select { width: 100%; min-width: 0; font-size: 1rem; }
+  .compare-vs { font-size: .85rem; }
+  .compare-panel { padding: 16px; }
+  .flight-lab { padding: 10px; }
+  .flight-tools { gap: 6px; }
+  .flight-tools:first-child { flex-direction: column; }
+  .flight-tools button { padding-inline: 10px; }
+  #replay { min-width: 84px; }
 }

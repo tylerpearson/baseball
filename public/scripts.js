@@ -26,7 +26,7 @@ var PITCHES = {
     mlbUsagePct: 35,
     usageContext: 'About 1 in 3 pitches thrown',
     color: '#ef4444',
-    trajectory: { type: 'straight' }
+    trajectory: { height: 88, direction: 1 }
   },
   'two-seam': {
     name: 'Two-Seam Fastball',
@@ -43,7 +43,7 @@ var PITCHES = {
     mlbUsagePct: 4,
     usageContext: 'Uncommon \u2014 roughly 1 in 25',
     color: '#ef4444',
-    trajectory: { type: 'armside' }
+    trajectory: { height: 118, direction: 1 }
   },
   'cutter': {
     name: 'Cutter',
@@ -54,13 +54,13 @@ var PITCHES = {
     vBreak: '+11"',
     hBreak: '2-4"',
     hBreakMid: 3,
-    description: 'A fastball that breaks slightly toward the glove side at the last moment. Jams same-handed batters and shatters bats.',
-    whenUsed: 'Devastating against same-handed hitters. Used to jam batters inside or paint the back edge of the plate.',
+    description: 'A fastball that breaks slightly toward the glove side at the last moment. Can jam opposite-handed batters and break bats.',
+    whenUsed: 'A righty can jam a lefty or catch the outside corner against a righty.',
     zoneHeat: [0.15, 0.20, 0.10, 0.30, 0.35, 0.15, 0.10, 0.15, 0.05],
     mlbUsagePct: 9,
     usageContext: 'Roughly 1 in 11 pitches',
     color: '#ef4444',
-    trajectory: { type: 'gloveside' }
+    trajectory: { height: 113, direction: -1 }
   },
   'sinker': {
     name: 'Sinker',
@@ -71,13 +71,13 @@ var PITCHES = {
     vBreak: '+7"',
     hBreak: '13-19"',
     hBreakMid: 16,
-    description: 'A fastball that dives downward with heavy arm-side run. The go-to pitch for ground-ball pitchers.',
+    description: 'A fastball with heavy arm-side run and less lift than a four-seamer. The go-to pitch for ground-ball pitchers.',
     whenUsed: 'The ultimate double-play pitch. Thrown low in the zone with runners on base. Ground-ball approach centerpiece.',
     zoneHeat: [0.03, 0.05, 0.08, 0.10, 0.20, 0.30, 0.15, 0.35, 0.45],
     mlbUsagePct: 12,
     usageContext: 'Roughly 1 in 8 pitches',
     color: '#ef4444',
-    trajectory: { type: 'sink' }
+    trajectory: { height: 139, direction: 1 }
   },
   'curveball': {
     name: 'Curveball',
@@ -94,7 +94,7 @@ var PITCHES = {
     mlbUsagePct: 9,
     usageContext: 'Roughly 1 in 11 pitches',
     color: '#60a5fa',
-    trajectory: { type: 'curve' }
+    trajectory: { height: 188, direction: -1 }
   },
   'slider': {
     name: 'Slider',
@@ -111,7 +111,7 @@ var PITCHES = {
     mlbUsagePct: 20,
     usageContext: 'About 1 in 5 pitches thrown',
     color: '#60a5fa',
-    trajectory: { type: 'slider' }
+    trajectory: { height: 166, direction: -1 }
   },
   'sweeper': {
     name: 'Sweeper',
@@ -123,12 +123,12 @@ var PITCHES = {
     hBreak: '12-18"',
     hBreakMid: 16,
     description: 'Extreme horizontal sweep like a frisbee -- up to 18 inches of lateral movement. Classified by Statcast in 2023.',
-    whenUsed: 'Devastating against opposite-handed hitters. Used as a chase pitch off the plate and for called strikes on the back edge.',
+    whenUsed: 'Can draw a same-handed hitter into chasing a pitch off the outside edge.',
     zoneHeat: [0.03, 0.03, 0.02, 0.30, 0.15, 0.05, 0.40, 0.20, 0.05],
     mlbUsagePct: 7,
     usageContext: 'Roughly 1 in 14 pitches',
     color: '#60a5fa',
-    trajectory: { type: 'sweep' }
+    trajectory: { height: 151, direction: -1 }
   },
   'changeup': {
     name: 'Changeup',
@@ -145,7 +145,7 @@ var PITCHES = {
     mlbUsagePct: 10,
     usageContext: 'Roughly 1 in 10 pitches',
     color: '#4ade80',
-    trajectory: { type: 'change' }
+    trajectory: { height: 134, direction: 1 }
   },
   'splitter': {
     name: 'Splitter',
@@ -162,7 +162,7 @@ var PITCHES = {
     mlbUsagePct: 3,
     usageContext: 'Uncommon \u2014 roughly 1 in 33',
     color: '#4ade80',
-    trajectory: { type: 'split' }
+    trajectory: { height: 176, direction: 1 }
   },
   'knuckleball': {
     name: 'Knuckleball',
@@ -170,8 +170,8 @@ var PITCHES = {
     family: 'offspeed',
     velocity: '65-85 mph',
     velMid: 75,
-    vBreak: '???',
-    hBreak: '???',
+    vBreak: 'Varies',
+    hBreak: 'Varies',
     hBreakMid: 0,
     description: 'Almost zero spin means unpredictable flutter. Neither batter, catcher, nor pitcher knows where it ends up.',
     whenUsed: 'Knuckleballers throw it on almost every pitch. A handful of specialists have built entire careers on it.',
@@ -179,7 +179,7 @@ var PITCHES = {
     mlbUsagePct: 0.1,
     usageContext: 'Nearly extinct in modern MLB',
     color: '#4ade80',
-    trajectory: { type: 'knuckle' }
+    trajectory: { height: 162, direction: 0 }
   }
 };
 
@@ -503,51 +503,170 @@ document.addEventListener('DOMContentLoaded', function () {
   var panelA = document.getElementById('compare-panel-a');
   var panelB = document.getElementById('compare-panel-b');
 
-  // Build a small overhead trajectory SVG for the comparison panel
-  function buildComparisonSVG(pitch) {
-    var color = pitch.color;
-    var t = pitch.trajectory;
-    var endX, cp1X;
+  // Shared illustrations. The horizontal axis always runs from release to plate.
+  // Side-view heights are schematic y coordinates, increasing downward. Overhead offsets use 4 units per inch.
+  // For a righty throwing left to right, +1 runs toward the arm, -1 toward the glove.
+  const flightColors = { fastball: '#ff8982', breaking: '#89c4ff', offspeed: '#67e6aa' };
+  const lab = document.querySelector('.flight-lab');
+  const plot = lab.querySelector('svg');
+  const time = document.getElementById('flight-time');
+  const replay = document.getElementById('replay');
+  const angles = lab.querySelectorAll('[data-angle]');
+  let overhead = false;
+  let frame;
+  let tracks = [];
 
-    // Knuckleball gets a unique wobbly path
-    if (t.type === 'knuckle') {
-      return '<svg viewBox="0 0 170 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Knuckleball trajectory: erratic path">' +
-        '<rect x="5" y="5" width="160" height="130" rx="6" fill="#0a1628" stroke="#243352" stroke-width="1"/>' +
-        '<line x1="85" y1="12" x2="85" y2="128" stroke="#243352" stroke-width="0.5" stroke-dasharray="3,3"/>' +
-        '<circle cx="85" cy="18" r="3" fill="#94a3b8" opacity="0.4"/>' +
-        '<rect x="72" y="112" width="26" height="3" rx="1" fill="#94a3b8" opacity="0.4"/>' +
-        '<path d="M85,22 Q92,38 80,52 Q73,65 88,78 Q98,88 82,100 Q78,108 80,115" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round"/>' +
-        '<polygon points="80,115 83,108 77,110" fill="' + color + '"/>' +
-        '<text x="105" y="70" fill="' + color + '" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600">???</text>' +
-        '</svg>';
-    }
-
-    // Map trajectory type to path control points
-    switch (t.type) {
-      case 'straight':   endX = 92;  cp1X = 88;  break;
-      case 'armside':    endX = 108; cp1X = 98;  break;
-      case 'gloveside':  endX = 78;  cp1X = 82;  break;
-      case 'sink':       endX = 106; cp1X = 96;  break;
-      case 'curve':      endX = 82;  cp1X = 80;  break;
-      case 'slider':     endX = 74;  cp1X = 86;  break;
-      case 'sweep':      endX = 58;  cp1X = 72;  break;
-      case 'change':     endX = 104; cp1X = 96;  break;
-      case 'split':      endX = 88;  cp1X = 87;  break;
-      default:           endX = 88;  cp1X = 86;
-    }
-
-    var label = pitch.name + ' trajectory';
-    return '<svg viewBox="0 0 170 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">' +
-      '<rect x="5" y="5" width="160" height="130" rx="6" fill="#0a1628" stroke="#243352" stroke-width="1"/>' +
-      '<line x1="85" y1="12" x2="85" y2="128" stroke="#243352" stroke-width="0.5" stroke-dasharray="3,3"/>' +
-      '<circle cx="85" cy="18" r="3" fill="#94a3b8" opacity="0.4"/>' +
-      '<rect x="72" y="112" width="26" height="3" rx="1" fill="#94a3b8" opacity="0.4"/>' +
-      '<path d="M85,22 Q' + cp1X + ',65 ' + endX + ',115" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round"/>' +
-      '<polygon points="' + endX + ',115 ' + (endX + 3) + ',108 ' + (endX - 4) + ',110" fill="' + color + '"/>' +
-      '</svg>';
+  function finish(pitch, above) {
+    if (!above) return pitch.trajectory.height;
+    return 119 + pitch.trajectory.direction * pitch.hBreakMid * 4;
   }
 
-  function populatePanel(panel, pitchKey) {
+  function pitchColor(pitch, index, first) {
+    if (index && pitch.family === first.family) return '#ffcf80';
+    return flightColors[pitch.family];
+  }
+
+  function marker(index, color) {
+    const shapes = ['<circle r="5"/>', '<path d="M0 -7 L7 0 0 7 -7 0Z"/>', '<rect x="-5" y="-5" width="10" height="10"/>'];
+    return '<g fill="' + color + '" stroke="#091525" stroke-width="1.5">' + shapes[index] + '</g>';
+  }
+
+  function drawFlight(svg, pitches, above) {
+    const width = Math.max(260, svg.clientWidth);
+    const end = width - 108;
+    const start = 16;
+    const y = above ? 119 : 54;
+    const comparing = svg === plot;
+    const card = svg.closest('.pitch-card');
+    const labels = pitches.map(p => finish(p, above));
+    // Keep labels apart even when both pitches finish at the same height.
+    const order = labels.map((_, i) => i).sort((a, b) => labels[a] - labels[b]);
+    order.forEach((i, n) => {
+      const min = n ? labels[order[n - 1]] + 43 : 44;
+      const max = 188 - (order.length - n - 1) * 43;
+      labels[i] = Math.min(max, Math.max(min, labels[i]));
+    });
+    const label = (x, y, text, color = '#b6c6da', size = 13) =>
+      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}">${text}</text>`;
+    svg.setAttribute('viewBox', `0 0 ${width} 228`);
+    const angle = above ? 'Overhead' : 'Side view';
+    let html = comparing ? '' : label(13, 21, angle.toUpperCase(), '#e4ad78', 12);
+    html += label(12, y - 11, 'Release');
+    if (above) {
+      html += label(end - 38, 24, 'Glove side ↑') + label(end - 38, 216, 'Arm side ↓');
+      html += `<path d="M${end-16} 85 h16 l17 34 -17 34 h-16Z" fill="#213753" stroke="#94a3bb"/>
+        <path d="M${start} 119 H${end}" stroke="#95a8bf" stroke-dasharray="3 5"/>`;
+    } else {
+      html += label(end - 35, 64, 'Strike zone') + label(end - 34, 219, 'Home plate');
+      html += `<rect x="${end-15}" y="73" width="30" height="91" fill="#1c324c" stroke="#94a3bb" stroke-dasharray="4 3"/>
+        <path d="M${end-18} 200 h36" stroke="#b6c6da" stroke-width="3"/>`;
+    }
+
+    const paths = pitches.map((pitch, i) => {
+      const color = pitchColor(pitch, i, pitches[0]);
+      const target = finish(pitch, above);
+      const name = pitch.name.replace(' Fastball', '');
+      const wobble = pitch.abbr === 'KN';
+      // Equal horizontal steps keep the animation synchronized with the path.
+      function point(t) {
+        const flutter = wobble ? 13 * Math.sin(t * 5 * Math.PI) * Math.sin(t * Math.PI) : 0;
+        return [start + (end - start) * t, y + (target - y) * t * t + flutter];
+      }
+      const d = wobble
+        ? 'M' + Array.from({length: 61}, (_, j) => point(j / 60).join(',')).join(' L')
+        : `M${start} ${y} Q${(start + end) / 2} ${y} ${end} ${target}`;
+      const dash = ['', '9 5', '3 5'][i];
+      html += `<path class="flight-line" d="${d}" fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${dash || 'none'}"/>
+        <path d="M${end} ${target} L${end+21} ${labels[i]}" stroke="${color}" fill="none"/>
+        <g transform="translate(${end} ${target})">${marker(i, color)}</g>`;
+      html += label(end + 25, labels[i] - 2, name, color, 14);
+      html += label(end + 25, labels[i] + 15, pitch.velMid + ' mph');
+      return { point, speed: pitch.velMid, color };
+    });
+    if (comparing) {
+      tracks = paths;
+      html += tracks.map((track, i) => `<g class="flight-ball"><circle r="9" fill="#faf3e8"/>${marker(i, track.color)}</g>`).join('');
+    }
+    svg.innerHTML = html;
+    if (card || comparing) {
+      const description = pitches.map(p => p.name + ', ' + p.velMid + ' mph').join(' and ');
+      const explanation = card ? card.querySelector('.diagram-caption').textContent : lab.querySelector('figcaption').textContent;
+      svg.setAttribute('aria-label', angle + '. ' + description + '. ' + explanation);
+    }
+    if (comparing) paintTime();
+  }
+
+  function paintTime() {
+    const t = time.valueAsNumber / 1000;
+    const slowest = Math.min(...tracks.map(track => track.speed));
+    plot.querySelectorAll('.flight-ball').forEach((ball, i) => {
+      const track = tracks[i];
+      const position = track.point(Math.min(1, t * track.speed / slowest));
+      ball.setAttribute('transform', 'translate(' + position.join(' ') + ')');
+    });
+    const percent = Math.round(t * 100) + '%';
+    time.setAttribute('aria-valuetext', percent + ' of flight');
+    document.getElementById('flight-percent').textContent = percent;
+  }
+
+  function pauseFlight() {
+    cancelAnimationFrame(frame);
+    frame = null;
+    replay.textContent = time.valueAsNumber === 1000 ? '▶︎ Replay' : '▶︎ Play';
+  }
+
+  replay.addEventListener('click', () => {
+    if (frame) return pauseFlight();
+    if (time.valueAsNumber === 1000) time.value = 0;
+    const start = performance.now() - time.valueAsNumber * 3;
+    replay.textContent = 'Ⅱ Pause';
+    function step(now) {
+      time.value = Math.min(1000, (now - start) / 3);
+      paintTime();
+      if (time.valueAsNumber === 1000) pauseFlight();
+      else frame = requestAnimationFrame(step);
+    }
+    frame = requestAnimationFrame(step);
+  });
+  time.addEventListener('input', () => {
+    pauseFlight();
+    paintTime();
+  });
+
+  function renderComparison() {
+    const pitches = [PITCHES[selectA.value], PITCHES[selectB.value]];
+    const [a, b] = pitches.slice().sort((a, b) => finish(a, overhead) - finish(b, overhead));
+    const gap = finish(b, overhead) - finish(a, overhead);
+    let lesson;
+    if (pitches.includes(PITCHES.knuckleball)) {
+      lesson = 'This is one possible knuckleball. Watch the catcher’s mitt move to follow its unpredictable flutter.';
+    } else if (overhead) {
+      if (gap <= 8) lesson = 'These pitches move about the same distance sideways. Try the side view to compare their drop.';
+      else if (a.trajectory.direction !== b.trajectory.direction) lesson = 'Against a right-handed hitter, the ' + a.name.toLowerCase() + ' moves away and the ' + b.name.toLowerCase() + ' comes inside.';
+      else {
+        const wider = a.hBreakMid > b.hBreakMid ? a : b;
+        lesson = 'The ' + wider.name.toLowerCase() + (wider.trajectory.direction < 0
+          ? ' moves farther away from a right-handed hitter. Watch for a reach across the plate.'
+          : ' runs farther inside against a right-handed hitter. Watch for contact near the handle.');
+      }
+    } else if (gap < 12) {
+      lesson = 'These pitches finish at similar heights. Switch to overhead to compare their sideways movement.';
+    } else if (b === PITCHES.sinker) {
+      lesson = 'The sinker gets less lift. A hitter aiming higher can hit the top of the ball and roll a grounder.';
+    } else {
+      lesson = 'The ' + b.name.toLowerCase() + ' drops farther. A hitter expecting the ' + a.name.toLowerCase() + ' may swing over it.';
+    }
+    angles.forEach(button => button.setAttribute('aria-pressed', (button.dataset.angle === 'overhead') === overhead));
+    lab.querySelector('figcaption').textContent = lesson;
+    drawFlight(plot, pitches, overhead);
+  }
+
+  angles.forEach(button => button.addEventListener('click', () => {
+    overhead = button.dataset.angle === 'overhead';
+    renderComparison();
+  }));
+
+  function populatePanel(panel, pitchKey, index) {
     if (!pitchKey) {
       panel.innerHTML = '<p class="panel-placeholder">Select a pitch to compare</p>';
       panel.classList.remove('populated');
@@ -558,15 +677,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     panel.classList.add('populated');
     panel.innerHTML =
-      '<div class="pitch-name">' + p.name + '</div>' +
+      '<div class="pitch-name"><svg width="26" height="18" viewBox="-13 -9 26 18" aria-hidden="true">' +
+        marker(index, pitchColor(p, index, PITCHES[selectA.value])) + '</svg>' + p.name + '</div>' +
       '<span class="pitch-abbr ' + p.family + '">' + p.abbr + '</span>' +
       '<p class="pitch-desc">' + p.description + '</p>' +
       '<div class="compare-stats-row">' +
         '<div class="compare-stat-item"><div class="label">Velocity</div><div class="value">' + p.velocity + '</div></div>' +
-        '<div class="compare-stat-item"><div class="label">V-Break</div><div class="value">' + p.vBreak + '</div></div>' +
-        '<div class="compare-stat-item"><div class="label">H-Break</div><div class="value">' + p.hBreak + '</div></div>' +
+        '<div class="compare-stat-item"><div class="label">Vertical</div><div class="value">' + p.vBreak + '</div></div>' +
+        '<div class="compare-stat-item"><div class="label">Horizontal</div><div class="value">' + p.hBreak + '</div></div>' +
       '</div>' +
-      '<div class="panel-trajectory">' + buildComparisonSVG(p) + '</div>' +
       '<div class="when-used"><strong>When It\'s Used</strong> ' + p.whenUsed + '</div>';
   }
 
@@ -583,18 +702,44 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  if (selectA && panelA) {
-    selectA.addEventListener('change', function () {
-      populatePanel(panelA, this.value);
-      syncCompareOptions();
-    });
+  function updatePitches() {
+    syncCompareOptions();
+    populatePanel(panelA, selectA.value, 0);
+    populatePanel(panelB, selectB.value, 1);
+    const a = PITCHES[selectA.value];
+    const b = PITCHES[selectB.value];
+    // Start with the angle that best separates the two example pitches.
+    overhead = Math.abs(finish(a, true) - finish(b, true)) > Math.abs(finish(a, false) - finish(b, false));
+    time.value = 1000;
+    pauseFlight();
+    renderComparison();
   }
-  if (selectB && panelB) {
-    selectB.addEventListener('change', function () {
-      populatePanel(panelB, this.value);
-      syncCompareOptions();
-    });
-  }
+
+  selectA.addEventListener('change', updatePitches);
+  selectB.addEventListener('change', updatePitches);
+  updatePitches();
+
+  // Keep horizontal swipes on the detail panels separate from the time slider.
+  const panels = document.querySelector('.compare-panels');
+  let touchStart;
+  panels.addEventListener('touchstart', event => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  panels.addEventListener('touchend', event => {
+    if (!touchStart) return;
+    const dx = event.changedTouches[0].clientX - touchStart.clientX;
+    const dy = event.changedTouches[0].clientY - touchStart.clientY;
+    touchStart = null;
+    if (Math.abs(dx) <= Math.max(80, Math.abs(dy) * 2)) return;
+    const select = dx < 0 ? selectA : selectB;
+    const step = dx < 0 ? 1 : -1;
+    let next = select.selectedIndex + step;
+    if (select.options[next]?.disabled) next += step;
+    if (select.options[next]) {
+      select.selectedIndex = next;
+      updatePitches();
+    }
+  }, { passive: true });
 
   // ============================================================
   // 7. SCROLL ANIMATIONS (IntersectionObserver)
@@ -850,7 +995,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'knees to mid-chest. Different pitches tend to target different areas. ' +
       'Select a pitch below to see where it\u2019s most commonly thrown.</p>' +
       '<p class="sz-handedness-note">These diagrams show a <strong>right-handed pitcher</strong> facing a <strong>right-handed batter</strong>. ' +
-      'For a lefty pitcher, mirror "inside" and "outside"; the break directions flip horizontally.</p>';
+      'Inside always means toward the batter. A left-handed pitcher reverses the direction of horizontal break.</p>';
     szContainer.parentNode.insertBefore(szIntro, szContainer);
 
     var szWrapper = document.createElement('div');
@@ -1200,92 +1345,35 @@ document.addEventListener('DOMContentLoaded', function () {
   // ============================================================
   // 11. ANIMATED PITCH TRAJECTORIES
   // ============================================================
-  // Single shared IntersectionObserver for all pitch card trajectory
-  // animations. getTotalLength() is deferred until the card enters the
-  // viewport to avoid forced layouts at page load.
+  // Keep SVG text at reading size as the cards change width or reappear after filtering.
+  const diagramObserver = new ResizeObserver(entries => {
+    entries.forEach(({target: svg, contentRect}) => {
+      if (!contentRect.width || (svg.hasChildNodes() && svg.viewBox.baseVal.width === Math.max(260, svg.clientWidth))) return;
+      if (svg === plot) return renderComparison();
+      const card = svg.closest('.pitch-card');
+      if (!card) {
+        drawFlight(svg, [PITCHES['four-seam'], PITCHES.changeup, PITCHES.curveball], false);
+        return;
+      }
+      const pitch = PITCHES[card.dataset.pitch];
+      const above = ['FT', 'FC', 'SL', 'ST', 'KN'].includes(pitch.abbr);
+      const showFastball = !above && pitch.abbr !== 'FF';
+      drawFlight(svg, showFastball ? [pitch, PITCHES['four-seam']] : [pitch], above);
+    });
+  });
+  document.querySelectorAll('.flight').forEach(svg => diagramObserver.observe(svg));
 
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-    var trajObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
+    const reveal = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        trajObserver.unobserve(entry.target);
-
-        var card = entry.target;
-        var diagram = card.querySelector('.card-diagram svg');
-        if (!diagram) return;
-
-        var paths = diagram.querySelectorAll('path[stroke-width="2.5"]');
-        if (paths.length === 0) return;
-
-        paths.forEach(function (path) {
-          var length = path.getTotalLength();
-          path.style.strokeDasharray = length;
-          path.style.strokeDashoffset = length;
-          path.style.transition = 'none';
-          path.getBoundingClientRect();
-          setTimeout(function () {
-            path.style.transition = 'stroke-dashoffset 1.2s ease-out';
-            path.style.strokeDashoffset = '0';
-          }, 50);
-        });
-
-        var trajColor = paths[0].getAttribute('stroke');
-        var allPolygons = diagram.querySelectorAll('polygon');
-        allPolygons.forEach(function (pg) {
-          if (pg.getAttribute('fill') === trajColor) {
-            pg.style.opacity = '0';
-            pg.style.transition = 'opacity 0.3s ease';
-            setTimeout(function () {
-              pg.style.opacity = '1';
-            }, 1200);
-          }
-        });
+        reveal.unobserve(entry.target);
+        entry.target.classList.add('flight-visible');
       });
-    }, { threshold: 0.3 });
-
-    document.querySelectorAll('.pitch-card').forEach(function (card) {
-      var diagram = card.querySelector('.card-diagram svg');
-      if (diagram && diagram.querySelectorAll('path[stroke-width="2.5"]').length > 0) {
-        trajObserver.observe(card);
-      }
     });
+    document.querySelectorAll('.hero-visual svg, .card-diagram svg').forEach(svg => reveal.observe(svg));
   }
 
-  // ============================================================
-  // 12. HERO TRAJECTORY ANIMATION
-  // ============================================================
-
-  if (!prefersReducedMotion) {
-    var heroSvg = document.querySelector('.hero-visual svg');
-    if (heroSvg) {
-      var heroPaths = heroSvg.querySelectorAll('path');
-
-      heroPaths.forEach(function (path) {
-        var length = path.getTotalLength();
-        path.style.strokeDasharray = length;
-        path.style.strokeDashoffset = length;
-      });
-
-      var heroEndpoints = heroSvg.querySelectorAll('circle[r="4"]');
-      heroEndpoints.forEach(function (c) {
-        c.style.opacity = '0';
-      });
-
-      setTimeout(function () {
-        heroPaths.forEach(function (path, idx) {
-          path.style.transition = 'stroke-dashoffset ' + (0.8 + idx * 0.15) + 's ease-out ' + (idx * 0.2) + 's';
-          path.style.strokeDashoffset = '0';
-        });
-        heroEndpoints.forEach(function (c, idx) {
-          c.style.transition = 'opacity 0.4s ease ' + (0.8 + idx * 0.2) + 's';
-          c.style.opacity = '0.8';
-        });
-      }, 400);
-    }
-  }
-
-  // ============================================================
-  // 13. MOBILE: TOUCH-FRIENDLY INTERACTIONS
   // ============================================================
 
   // Close mobile nav when tapping outside
@@ -1297,38 +1385,5 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
   });
-
-  // Swipe detection for mobile comparison tool
-  if ('ontouchstart' in window && selectA && selectB) {
-    var compareToolEl = document.getElementById('compare-tool');
-    if (compareToolEl) {
-      var touchStartX = 0;
-      var touchStartY = 0;
-
-      compareToolEl.addEventListener('touchstart', function (e) {
-        touchStartX = e.changedTouches[0].screenX;
-        touchStartY = e.changedTouches[0].screenY;
-      }, { passive: true });
-
-      compareToolEl.addEventListener('touchend', function (e) {
-        var diffX = e.changedTouches[0].screenX - touchStartX;
-        var diffY = e.changedTouches[0].screenY - touchStartY;
-
-        // Only trigger on predominantly horizontal swipes
-        if (Math.abs(diffX) > 80 && Math.abs(diffX) > Math.abs(diffY) * 2) {
-          // Swipe left: advance pitch A; swipe right: advance pitch B
-          var activeSelect = diffX < 0 ? selectA : selectB;
-          var currentIdx = activeSelect.selectedIndex;
-          var totalOpts = activeSelect.options.length;
-          if (diffX < 0 && currentIdx < totalOpts - 1) {
-            activeSelect.selectedIndex = currentIdx + 1;
-          } else if (diffX > 0 && currentIdx > 0) {
-            activeSelect.selectedIndex = currentIdx - 1;
-          }
-          activeSelect.dispatchEvent(new Event('change'));
-        }
-      }, { passive: true });
-    }
-  }
 
 }); // end DOMContentLoaded

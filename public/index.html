@@ -23,10 +23,6 @@
   <meta name="twitter:image" content="/og-image.png">
   <meta name="twitter:image:alt" content="Pitching 101: diagram showing fastball, curveball, and changeup trajectories from mound to plate">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x26be;</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/geist@1/dist/fonts/geist-sans/style.css" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="scripts.js" defer></script>
   <script type="application/ld+json">
@@ -91,41 +87,7 @@
     </a>
     <!-- Hero SVG: stylized pitch trajectory -->
     <div class="hero-visual">
-      <svg viewBox="0 0 540 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side view comparing three pitches thrown from the same release point to home plate: a 96 mph fastball that stays high in the strike zone, an 85 mph changeup that sinks to the middle, and a 79 mph curveball that humps up then drops sharply through the bottom of the zone.">
-        <!-- Ground line -->
-        <line x1="58" y1="190" x2="478" y2="190" stroke="#243352" stroke-width="1.5"/>
-        <!-- Mound -->
-        <ellipse cx="74" cy="190" rx="26" ry="6" fill="#1e293b" opacity="0.7"/>
-        <!-- Strike zone at the plate -->
-        <rect x="426" y="112" width="34" height="64" fill="#60a5fa" opacity="0.05"/>
-        <rect x="426" y="112" width="34" height="64" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" opacity="0.45"/>
-        <text x="443" y="106" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="9" opacity="0.75">strike zone</text>
-        <!-- Release point -->
-        <circle cx="74" cy="66" r="3.5" fill="#94a3b8" opacity="0.7"/>
-        <text x="74" y="56" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="9">release</text>
-        <!-- Plate -->
-        <polygon points="430,192 456,192 456,197 443,201 430,197" fill="#94a3b8" opacity="0.5"/>
-        <text x="443" y="214" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="9">home plate</text>
-        <text x="255" y="214" text-anchor="middle" fill="#5a6f97" font-family="Newsreader,Georgia,serif" font-size="9">60 feet, 6 inches</text>
-
-        <!-- Fastball: stays high, only a slight sag -->
-        <path d="M74,68 Q260,82 440,122" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="440" cy="122" r="3.5" fill="#ef4444"/>
-        <text x="232" y="92" fill="#ef4444" font-family="Newsreader,Georgia,serif" font-size="10" font-weight="600">96 mph</text>
-        <text x="466" y="125" fill="#ef4444" font-family="Newsreader,Georgia,serif" font-size="10" font-weight="600">Fastball</text>
-
-        <!-- Changeup: same look out of the hand, then sinks -->
-        <path d="M74,70 Q280,104 440,150" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="440" cy="150" r="3.5" fill="#4ade80"/>
-        <text x="248" y="134" fill="#4ade80" font-family="Newsreader,Georgia,serif" font-size="10" font-weight="600">85 mph</text>
-        <text x="466" y="153" fill="#4ade80" font-family="Newsreader,Georgia,serif" font-size="10" font-weight="600">Changeup</text>
-
-        <!-- Curveball: humps up, then drops sharply (12-to-6) -->
-        <path d="M74,72 C168,38 346,108 440,172" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="440" cy="172" r="3.5" fill="#60a5fa"/>
-        <text x="176" y="56" fill="#60a5fa" font-family="Newsreader,Georgia,serif" font-size="10" font-weight="600">79 mph</text>
-        <text x="466" y="175" fill="#60a5fa" font-family="Newsreader,Georgia,serif" font-size="10" font-weight="600">Curveball</text>
-      </svg>
+      <svg class="flight" viewBox="0 0 320 228" role="img" aria-label="Side view of a fastball, changeup and curveball. The slower pitches finish lower."></svg>
     </div>
   </div>
 </section>
@@ -213,7 +175,8 @@
   <div class="container">
     <div class="section-header">
       <h2>Pitch Types</h2>
-      <p>Every pitch a modern pitcher can throw, organized by family. Click any card to see the full breakdown.</p>
+      <p>Watch a right-handed pitcher throw to a right-handed hitter. Side views show drop. Overhead views show sideways movement. The paths are exaggerated for clarity.</p>
+      <p>Vertical break compares a pitch with a spinless ball at the same speed. A plus sign means less drop. Horizontal break measures sideways movement.</p>
     </div>
 
     <!-- Family filter tabs -->
@@ -236,34 +199,13 @@
         </div>
         <p class="card-summary">The fastest and straightest pitch. High backspin generates lift, making it appear to "rise" through the zone. Most pitchers build their entire approach around this one.</p>
         <div class="card-stats">
-          <div class="card-stat"><div class="label">Velocity</div><div class="value">91–101</div></div>
-          <div class="card-stat"><div class="label">V-Break</div><div class="value">+16"</div></div>
-          <div class="card-stat"><div class="label">H-Break</div><div class="value">6–8"</div></div>
+          <div class="card-stat"><div class="label">MPH</div><div class="value">91–101</div></div>
+          <div class="card-stat"><div class="label">Vertical</div><div class="value">+16"</div></div>
+          <div class="card-stat"><div class="label">Horizontal</div><div class="value">6–8"</div></div>
         </div>
         <div class="card-diagram">
-          <!-- Four-seam overhead movement diagram -->
-          <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-seam fastball movement diagram showing slight arm-side horizontal break">
-            <!-- Background -->
-            <rect x="10" y="10" width="260" height="180" rx="8" fill="#0a1628" stroke="#243352" stroke-width="1"/>
-            <!-- Grid lines -->
-            <line x1="140" y1="20" x2="140" y2="180" stroke="#243352" stroke-width="1" stroke-dasharray="4,4"/>
-            <line x1="20" y1="100" x2="260" y2="100" stroke="#243352" stroke-width="1" stroke-dasharray="4,4"/>
-            <!-- Plate (overhead) -->
-            <rect x="118" y="155" width="44" height="4" rx="1" fill="#94a3b8" opacity="0.5"/>
-            <text x="140" y="175" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="8">HOME PLATE</text>
-            <!-- Pitcher -->
-            <circle cx="140" cy="30" r="4" fill="#94a3b8" opacity="0.4"/>
-            <text x="140" y="22" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7">PITCHER</text>
-            <!-- Trajectory (nearly straight, slight arm-side run ~7") -->
-            <path d="M140,38 Q143,95 147,152" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Arrow head -->
-            <polygon points="147,152 143,145 150,147" fill="#ef4444"/>
-            <!-- Break label -->
-            <line x1="140" y1="120" x2="145" y2="120" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2" opacity="0.6"/>
-            <text x="158" y="123" fill="#ef4444" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600">~7" arm-side</text>
-            <!-- Title -->
-          </svg>
-          <p class="diagram-caption">OVERHEAD VIEW</p>
+          <svg class="flight" viewBox="0 0 320 228" role="img"></svg>
+          <p class="diagram-caption">Watch for a swing under the ball. Backspin helps it drop less than the hitter expects.</p>
         </div>
         <div class="card-details">
           <div class="card-details-inner">
@@ -293,35 +235,20 @@
         </div>
         <p class="card-summary">A fastball that tails sharply toward the pitcher's arm side. Less "rise" than a four-seam but much more horizontal run, so it darts and bores in on batters.</p>
         <div class="card-stats">
-          <div class="card-stat"><div class="label">Velocity</div><div class="value">89–96</div></div>
-          <div class="card-stat"><div class="label">V-Break</div><div class="value">+10"</div></div>
-          <div class="card-stat"><div class="label">H-Break</div><div class="value">13–17"</div></div>
+          <div class="card-stat"><div class="label">MPH</div><div class="value">89–96</div></div>
+          <div class="card-stat"><div class="label">Vertical</div><div class="value">+10"</div></div>
+          <div class="card-stat"><div class="label">Horizontal</div><div class="value">13–17"</div></div>
         </div>
         <div class="card-diagram">
-          <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-seam fastball movement diagram showing significant arm-side horizontal run">
-            <rect x="10" y="10" width="260" height="180" rx="8" fill="#0a1628" stroke="#243352" stroke-width="1"/>
-            <line x1="140" y1="20" x2="140" y2="180" stroke="#243352" stroke-width="1" stroke-dasharray="4,4"/>
-            <line x1="20" y1="100" x2="260" y2="100" stroke="#243352" stroke-width="1" stroke-dasharray="4,4"/>
-            <rect x="118" y="155" width="44" height="4" rx="1" fill="#94a3b8" opacity="0.5"/>
-            <text x="140" y="175" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="8">HOME PLATE</text>
-            <circle cx="140" cy="30" r="4" fill="#94a3b8" opacity="0.4"/>
-            <text x="140" y="22" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7">PITCHER</text>
-            <!-- Trajectory: significant arm-side run (~15") -->
-            <path d="M140,38 Q148,90 158,152" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="158,152 153,145 161,147" fill="#ef4444"/>
-            <!-- Break label -->
-            <line x1="140" y1="130" x2="155" y2="130" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2" opacity="0.6"/>
-            <text x="163" y="125" fill="#ef4444" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600">~15"</text>
-            <text x="163" y="135" fill="#ef4444" font-family="Newsreader,Georgia,serif" font-size="7">arm-side</text>
-          </svg>
-          <p class="diagram-caption">OVERHEAD VIEW</p>
+          <svg class="flight" viewBox="0 0 320 228" role="img"></svg>
+          <p class="diagram-caption">Look for the ball to run in toward a right-handed hitter’s hands.</p>
         </div>
         <div class="card-details">
           <div class="card-details-inner">
             <h4>Grip</h4>
             <p>Index and middle fingers placed on the narrow part of the seams where they're closest together, horseshoe oriented vertically. Only two seams rotate per revolution.</p>
             <h4>What the Batter Sees</h4>
-            <p>Looks like a fastball out of the hand but darts or tails toward the pitcher's arm side late in flight. Right-handed pitcher's two-seam runs in on left-handed batters' hands.</p>
+            <p>Looks like a fastball out of the hand but darts or tails toward the pitcher's arm side late in flight. A right-handed pitcher’s two-seamer runs in on right-handed batters' hands.</p>
             <h4>When It's Used</h4>
             <p>Used by ground-ball pitchers to get early-count strikes or induce weak contact. Effective to jam same-side batters and generate double plays.</p>
             <h4>Famous For</h4>
@@ -340,38 +267,24 @@
           <div><h3>Cutter</h3></div>
           <span class="card-abbr">FC</span>
         </div>
-        <p class="card-summary">A fastball that breaks slightly toward the glove side at the last moment. It jams same-handed batters and shatters bats. This was the pitch Mariano Rivera used to become the greatest closer ever.</p>
+        <p class="card-summary">A fastball that breaks slightly toward the glove side at the last moment. It can jam opposite-handed batters and shatter bats. This was the pitch Mariano Rivera used to become the greatest closer ever.</p>
         <div class="card-stats">
-          <div class="card-stat"><div class="label">Velocity</div><div class="value">85–95</div></div>
-          <div class="card-stat"><div class="label">V-Break</div><div class="value">+11"</div></div>
-          <div class="card-stat"><div class="label">H-Break</div><div class="value">2–4"</div></div>
+          <div class="card-stat"><div class="label">MPH</div><div class="value">85–95</div></div>
+          <div class="card-stat"><div class="label">Vertical</div><div class="value">+11"</div></div>
+          <div class="card-stat"><div class="label">Horizontal</div><div class="value">2–4"</div></div>
         </div>
         <div class="card-diagram">
-          <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cutter movement diagram showing slight glove-side break">
-            <rect x="10" y="10" width="260" height="180" rx="8" fill="#0a1628" stroke="#243352" stroke-width="1"/>
-            <line x1="140" y1="20" x2="140" y2="180" stroke="#243352" stroke-width="1" stroke-dasharray="4,4"/>
-            <line x1="20" y1="100" x2="260" y2="100" stroke="#243352" stroke-width="1" stroke-dasharray="4,4"/>
-            <rect x="118" y="155" width="44" height="4" rx="1" fill="#94a3b8" opacity="0.5"/>
-            <text x="140" y="175" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="8">HOME PLATE</text>
-            <circle cx="140" cy="30" r="4" fill="#94a3b8" opacity="0.4"/>
-            <text x="140" y="22" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7">PITCHER</text>
-            <!-- Trajectory: slight glove-side cut (~3") -->
-            <path d="M140,38 Q138,90 134,152" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="134,152 137,144 131,146" fill="#ef4444"/>
-            <!-- Break label -->
-            <line x1="140" y1="120" x2="135" y2="120" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2" opacity="0.6"/>
-            <text x="92" y="118" fill="#ef4444" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600">~3" glove-side</text>
-          </svg>
-          <p class="diagram-caption">OVERHEAD VIEW</p>
+          <svg class="flight" viewBox="0 0 320 228" role="img"></svg>
+          <p class="diagram-caption">Look for a small cut away from a righty. That same pitch moves in on a lefty’s hands.</p>
         </div>
         <div class="card-details">
           <div class="card-details-inner">
             <h4>Grip</h4>
             <p>Similar to a four-seam grip but shifted off-center toward the outer third of the ball. The middle finger applies slight pressure along the outer seam, creating glove-side cut.</p>
             <h4>What the Batter Sees</h4>
-            <p>Looks like a fastball until the last few feet, then darts a few inches to the glove side. Same-handed batters see it move in on their hands, often jamming them and breaking bats.</p>
+            <p>Looks like a fastball until the last few feet, then darts a few inches to the glove side. Opposite-handed batters see it move in on their hands, often jamming them and breaking bats.</p>
             <h4>When It's Used</h4>
-            <p>Lethal against same-handed hitters. Used to jam batters inside or to paint the back edge of the plate. Works for both weak contact and strikeouts.</p>
+            <p>A righty can jam a left-handed batter or catch the outside edge against a right-handed batter. Works for both weak contact and strikeouts.</p>
             <h4>Famous For</h4>
             <ul class="famous-list">
               <li>Mariano Rivera</li>
@@ -389,34 +302,15 @@
           <div><h3>Sinker</h3></div>
           <span class="card-abbr">SI</span>
         </div>
-        <p class="card-summary">A fastball that dives downward with heavy arm-side run. It's the go-to pitch for ground-ball pitchers, since batters hit the top of the ball, producing weak rollers and double plays.</p>
+        <p class="card-summary">A sinker runs toward the throwing arm and gets less lift than a four-seamer. Here, +7″ means it drops seven inches less than a spinless ball at the same speed.</p>
         <div class="card-stats">
-          <div class="card-stat"><div class="label">Velocity</div><div class="value">89–97</div></div>
-          <div class="card-stat"><div class="label">V-Break</div><div class="value">+7"</div></div>
-          <div class="card-stat"><div class="label">H-Break</div><div class="value">13–19"</div></div>
+          <div class="card-stat"><div class="label">MPH</div><div class="value">89–97</div></div>
+          <div class="card-stat"><div class="label">Vertical</div><div class="value">+7"</div></div>
+          <div class="card-stat"><div class="label">Horizontal</div><div class="value">13–19"</div></div>
         </div>
         <div class="card-diagram">
-          <!-- Sinker: Side view showing more drop -->
-          <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sinker movement diagram showing heavy downward drop compared to a spinless pitch">
-            <rect x="10" y="10" width="260" height="180" rx="8" fill="#0a1628" stroke="#243352" stroke-width="1"/>
-            <!-- Ground line -->
-            <line x1="20" y1="170" x2="260" y2="170" stroke="#243352" stroke-width="1"/>
-            <!-- Strike zone box -->
-            <rect x="220" y="100" width="30" height="55" rx="2" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
-            <text x="235" y="96" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7" opacity="0.6">ZONE</text>
-            <!-- Pitcher release point -->
-            <circle cx="40" cy="80" r="3" fill="#94a3b8" opacity="0.4"/>
-            <text x="40" y="72" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7">RELEASE</text>
-            <!-- Gravity-only path (dotted) -->
-            <path d="M43,80 Q140,75 235,120" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" opacity="0.3"/>
-            <!-- Sinker path (more drop) -->
-            <path d="M43,80 Q140,85 235,145" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="235,145 228,140 233,149" fill="#ef4444"/>
-            <!-- Drop annotation -->
-            <line x1="235" y1="120" x2="235" y2="145" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2" opacity="0.7"/>
-            <text x="250" y="137" fill="#ef4444" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600">SINK</text>
-          </svg>
-          <p class="diagram-caption">SIDE VIEW: extra drop vs. spinless ball</p>
+          <svg class="flight" viewBox="0 0 320 228" role="img"></svg>
+          <p class="diagram-caption">The sinker drops farther than a four-seamer. A hitter who clips the top of it can roll a grounder.</p>
         </div>
         <div class="card-details">
           <div class="card-details-inner">
@@ -445,34 +339,13 @@
         </div>
         <p class="card-summary">The classic breaking ball. Strong topspin makes it drop sharply along the famous 12-to-6 trajectory. Like tossing a ball off a table edge, except at 80 mph.</p>
         <div class="card-stats">
-          <div class="card-stat"><div class="label">Velocity</div><div class="value">72–85</div></div>
-          <div class="card-stat"><div class="label">V-Break</div><div class="value">-6 to -14"</div></div>
-          <div class="card-stat"><div class="label">H-Break</div><div class="value">4–10"</div></div>
+          <div class="card-stat"><div class="label">MPH</div><div class="value">72–85</div></div>
+          <div class="card-stat"><div class="label">Vertical</div><div class="value">-6 to -14"</div></div>
+          <div class="card-stat"><div class="label">Horizontal</div><div class="value">4–10"</div></div>
         </div>
         <div class="card-diagram">
-          <!-- Curveball: Side view showing 12-6 drop -->
-          <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Curveball movement diagram showing the classic hump and sharp 12-to-6 downward drop">
-            <rect x="10" y="10" width="260" height="180" rx="8" fill="#0a1628" stroke="#243352" stroke-width="1"/>
-            <line x1="20" y1="170" x2="260" y2="170" stroke="#243352" stroke-width="1"/>
-            <!-- Strike zone -->
-            <rect x="220" y="100" width="30" height="55" rx="2" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
-            <text x="235" y="96" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7" opacity="0.6">ZONE</text>
-            <!-- Release -->
-            <circle cx="40" cy="70" r="3" fill="#94a3b8" opacity="0.4"/>
-            <text x="40" y="62" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7">RELEASE</text>
-            <!-- "Hump" path -- rises slightly then drops dramatically -->
-            <path d="M43,70 Q100,50 160,70 Q200,100 235,160" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="235,160 229,153 237,155" fill="#60a5fa"/>
-            <!-- Gravity path -->
-            <path d="M43,70 Q140,65 235,110" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" opacity="0.3"/>
-            <!-- The "hump" annotation -->
-            <text x="110" y="45" fill="#60a5fa" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600" opacity="0.8">the "hump"</text>
-            <!-- Drop line -->
-            <line x1="235" y1="110" x2="235" y2="160" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2,2" opacity="0.7"/>
-            <text x="256" y="138" fill="#60a5fa" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600">12-6</text>
-            <text x="256" y="148" fill="#60a5fa" font-family="Newsreader,Georgia,serif" font-size="7">DROP</text>
-          </svg>
-          <p class="diagram-caption">SIDE VIEW: the classic "hump" and drop</p>
+          <svg class="flight" viewBox="0 0 320 228" role="img"></svg>
+          <p class="diagram-caption">Watch the hitter start to swing as the curve drops below the zone.</p>
         </div>
         <div class="card-details">
           <div class="card-details-inner">
@@ -501,32 +374,13 @@
         </div>
         <p class="card-summary">The most common strikeout pitch in baseball. Looks like a fastball out of the hand, then suddenly darts down and to the glove side in the final 10–15 feet.</p>
         <div class="card-stats">
-          <div class="card-stat"><div class="label">Velocity</div><div class="value">80–90</div></div>
-          <div class="card-stat"><div class="label">V-Break</div><div class="value">-2 to -6"</div></div>
-          <div class="card-stat"><div class="label">H-Break</div><div class="value">2–6"</div></div>
+          <div class="card-stat"><div class="label">MPH</div><div class="value">80–90</div></div>
+          <div class="card-stat"><div class="label">Vertical</div><div class="value">-2 to -6"</div></div>
+          <div class="card-stat"><div class="label">Horizontal</div><div class="value">2–6"</div></div>
         </div>
         <div class="card-diagram">
-          <!-- Slider: overhead showing late glove-side break -->
-          <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Slider movement diagram showing late sharp glove-side break">
-            <rect x="10" y="10" width="260" height="180" rx="8" fill="#0a1628" stroke="#243352" stroke-width="1"/>
-            <line x1="140" y1="20" x2="140" y2="180" stroke="#243352" stroke-width="1" stroke-dasharray="4,4"/>
-            <line x1="20" y1="100" x2="260" y2="100" stroke="#243352" stroke-width="1" stroke-dasharray="4,4"/>
-            <rect x="118" y="155" width="44" height="4" rx="1" fill="#94a3b8" opacity="0.5"/>
-            <text x="140" y="175" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="8">HOME PLATE</text>
-            <circle cx="140" cy="30" r="4" fill="#94a3b8" opacity="0.4"/>
-            <text x="140" y="22" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7">PITCHER</text>
-            <!-- Slider: late sharp break to glove side -->
-            <path d="M140,38 Q140,90 140,110 Q136,135 126,152" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="126,152 131,144 124,147" fill="#60a5fa"/>
-            <!-- "Looks like FB" zone -->
-            <rect x="128" y="55" width="24" height="50" rx="2" fill="none" stroke="#94a3b8" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.3"/>
-            <text x="175" y="78" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7" opacity="0.6">looks like</text>
-            <text x="175" y="88" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7" opacity="0.6">fastball here</text>
-            <!-- Late break annotation -->
-            <text x="88" y="140" fill="#60a5fa" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600">LATE</text>
-            <text x="88" y="150" fill="#60a5fa" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600">BREAK</text>
-          </svg>
-          <p class="diagram-caption">OVERHEAD VIEW: late glove-side dart</p>
+          <svg class="flight" viewBox="0 0 320 228" role="img"></svg>
+          <p class="diagram-caption">Look for a short dart away from a right-handed hitter. A slider also drops.</p>
         </div>
         <div class="card-details">
           <div class="card-details-inner">
@@ -555,38 +409,22 @@
         </div>
         <p class="card-summary">The modern game's breakout pitch. Extreme horizontal sweep like a frisbee, up to 18 inches of lateral movement. Classified as its own pitch type by Statcast (MLB's pitch-tracking technology) in 2023.</p>
         <div class="card-stats">
-          <div class="card-stat"><div class="label">Velocity</div><div class="value">78–86</div></div>
-          <div class="card-stat"><div class="label">V-Break</div><div class="value">~0"</div></div>
-          <div class="card-stat"><div class="label">H-Break</div><div class="value">12–18"</div></div>
+          <div class="card-stat"><div class="label">MPH</div><div class="value">78–86</div></div>
+          <div class="card-stat"><div class="label">Vertical</div><div class="value">~0"</div></div>
+          <div class="card-stat"><div class="label">Horizontal</div><div class="value">12–18"</div></div>
         </div>
         <div class="card-diagram">
-          <!-- Sweeper: overhead showing massive horizontal sweep -->
-          <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sweeper movement diagram showing extreme horizontal sweep of about 16 inches">
-            <rect x="10" y="10" width="260" height="180" rx="8" fill="#0a1628" stroke="#243352" stroke-width="1"/>
-            <line x1="140" y1="20" x2="140" y2="180" stroke="#243352" stroke-width="1" stroke-dasharray="4,4"/>
-            <line x1="20" y1="100" x2="260" y2="100" stroke="#243352" stroke-width="1" stroke-dasharray="4,4"/>
-            <rect x="118" y="155" width="44" height="4" rx="1" fill="#94a3b8" opacity="0.5"/>
-            <text x="140" y="175" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="8">HOME PLATE</text>
-            <circle cx="140" cy="30" r="4" fill="#94a3b8" opacity="0.4"/>
-            <text x="140" y="22" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7">PITCHER</text>
-            <!-- Wide sweeping arc to glove side -->
-            <path d="M140,38 Q132,80 118,120 Q108,140 100,152" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="100,152 107,146 99,147" fill="#60a5fa"/>
-            <!-- Sweep distance -->
-            <line x1="140" y1="140" x2="103" y2="140" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2,2" opacity="0.6"/>
-            <text x="115" y="133" fill="#60a5fa" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600" text-anchor="middle">~16"</text>
-            <text x="73" y="152" fill="#60a5fa" font-family="Newsreader,Georgia,serif" font-size="7">SWEEP</text>
-          </svg>
-          <p class="diagram-caption">OVERHEAD VIEW: extreme horizontal sweep</p>
+          <svg class="flight" viewBox="0 0 320 228" role="img"></svg>
+          <p class="diagram-caption">Watch the hitter reach as the ball sweeps past the outside edge.</p>
         </div>
         <div class="card-details">
           <div class="card-details-inner">
             <h4>Grip</h4>
             <p>Similar to a slider grip but with more emphasis on pure horizontal spin axis. Seam-shifted wake (air turbulence caused by seam orientation) contributes additional movement beyond what spin alone creates.</p>
             <h4>What the Batter Sees</h4>
-            <p>The ball sweeps dramatically across the zone in a wide horizontal arc, almost like a frisbee. Against opposite-handed batters, it starts over the middle and sweeps entirely off the plate.</p>
+            <p>The ball sweeps dramatically across the zone in a wide horizontal arc, almost like a frisbee. Against same-handed batters, it can start over the middle and sweep away off the plate.</p>
             <h4>When It's Used</h4>
-            <p>One of the most popular pitches in modern baseball. Murders opposite-handed hitters. Used as both a chase pitch off the plate and a way to generate called strikes on the back edge.</p>
+            <p>One of the most popular pitches in modern baseball. Used as both a chase pitch off the plate and a way to generate called strikes on the back edge.</p>
             <h4>Famous For</h4>
             <ul class="famous-list">
               <li>Corbin Burnes</li>
@@ -605,32 +443,13 @@
         </div>
         <p class="card-summary">The best speed-deception pitch in the game. Identical arm action to a fastball but arrives 8–15 mph slower, making it look like highway driving that suddenly hits a 35-mph zone.</p>
         <div class="card-stats">
-          <div class="card-stat"><div class="label">Velocity</div><div class="value">80–90</div></div>
-          <div class="card-stat"><div class="label">V-Break</div><div class="value">+4"</div></div>
-          <div class="card-stat"><div class="label">H-Break</div><div class="value">12–16"</div></div>
+          <div class="card-stat"><div class="label">MPH</div><div class="value">80–90</div></div>
+          <div class="card-stat"><div class="label">Vertical</div><div class="value">+4"</div></div>
+          <div class="card-stat"><div class="label">Horizontal</div><div class="value">12–16"</div></div>
         </div>
         <div class="card-diagram">
-          <!-- Changeup: Side view comparing to fastball timing -->
-          <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Changeup movement diagram showing same arm speed but slower arrival with arm-side fade">
-            <rect x="10" y="10" width="260" height="180" rx="8" fill="#0a1628" stroke="#243352" stroke-width="1"/>
-            <line x1="20" y1="170" x2="260" y2="170" stroke="#243352" stroke-width="1"/>
-            <rect x="220" y="100" width="30" height="55" rx="2" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
-            <text x="235" y="96" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7" opacity="0.6">ZONE</text>
-            <circle cx="40" cy="80" r="3" fill="#94a3b8" opacity="0.4"/>
-            <text x="40" y="72" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7">RELEASE</text>
-            <!-- Fastball ghost path -->
-            <path d="M43,80 Q140,72 235,112" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.3"/>
-            <text x="195" y="100" fill="#ef4444" font-family="Newsreader,Georgia,serif" font-size="7" opacity="0.4">FB path</text>
-            <!-- Changeup path: fades down and arm-side -->
-            <path d="M43,80 Q140,82 235,148" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="235,148 228,143 233,152" fill="#4ade80"/>
-            <!-- Speed gap -->
-            <text x="130" y="45" fill="#4ade80" font-family="Newsreader,Georgia,serif" font-size="9" font-weight="600" text-anchor="middle">Same arm speed</text>
-            <text x="130" y="56" fill="#4ade80" font-family="Newsreader,Georgia,serif" font-size="8" text-anchor="middle">8–15 mph SLOWER arrival</text>
-            <!-- Fade label -->
-            <text x="250" y="138" fill="#4ade80" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600">FADE</text>
-          </svg>
-          <p class="diagram-caption">SIDE VIEW: same arm action, later arrival</p>
+          <svg class="flight" viewBox="0 0 320 228" role="img"></svg>
+          <p class="diagram-caption">Watch the hitter’s front foot. It may land too early for this slower pitch.</p>
         </div>
         <div class="card-details">
           <div class="card-details-inner">
@@ -659,30 +478,13 @@
         </div>
         <p class="card-summary">Looks like a fastball coming in at belt height, then suddenly drops straight down, or "falls off a table." It generates some of the highest chase rates in baseball.</p>
         <div class="card-stats">
-          <div class="card-stat"><div class="label">Velocity</div><div class="value">84–93</div></div>
-          <div class="card-stat"><div class="label">V-Break</div><div class="value">-2 to -8"</div></div>
-          <div class="card-stat"><div class="label">H-Break</div><div class="value">2–6"</div></div>
+          <div class="card-stat"><div class="label">MPH</div><div class="value">84–93</div></div>
+          <div class="card-stat"><div class="label">Vertical</div><div class="value">-2 to -8"</div></div>
+          <div class="card-stat"><div class="label">Horizontal</div><div class="value">2–6"</div></div>
         </div>
         <div class="card-diagram">
-          <!-- Splitter: Side view showing dramatic late dive -->
-          <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Splitter movement diagram showing dramatic late downward dive, falls off the table">
-            <rect x="10" y="10" width="260" height="180" rx="8" fill="#0a1628" stroke="#243352" stroke-width="1"/>
-            <line x1="20" y1="170" x2="260" y2="170" stroke="#243352" stroke-width="1"/>
-            <rect x="220" y="100" width="30" height="55" rx="2" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
-            <text x="235" y="96" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7" opacity="0.6">ZONE</text>
-            <circle cx="40" cy="78" r="3" fill="#94a3b8" opacity="0.4"/>
-            <text x="40" y="70" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7">RELEASE</text>
-            <!-- FB ghost -->
-            <path d="M43,78 Q140,72 235,115" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.3"/>
-            <text x="180" y="100" fill="#ef4444" font-family="Newsreader,Georgia,serif" font-size="7" opacity="0.4">FB path</text>
-            <!-- Splitter: follows FB then dives -->
-            <path d="M43,78 Q140,76 195,108 Q220,135 235,168" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="235,168 229,161 237,163" fill="#4ade80"/>
-            <!-- "Dive zone" -->
-            <text x="195" y="155" fill="#4ade80" font-family="Newsreader,Georgia,serif" font-size="9" font-weight="700">"FALLS OFF</text>
-            <text x="195" y="166" fill="#4ade80" font-family="Newsreader,Georgia,serif" font-size="9" font-weight="700">THE TABLE"</text>
-          </svg>
-          <p class="diagram-caption">SIDE VIEW: dramatic late dive</p>
+          <svg class="flight" viewBox="0 0 320 228" role="img"></svg>
+          <p class="diagram-caption">Look for a swing over the ball as it dives below the knees.</p>
         </div>
         <div class="card-details">
           <div class="card-details-inner">
@@ -711,29 +513,13 @@
         </div>
         <p class="card-summary">The wildcard. Almost zero spin means the ball flutters and dances unpredictably, like a balloon caught in a breeze. Neither the batter, catcher, nor pitcher knows where it will end up.</p>
         <div class="card-stats">
-          <div class="card-stat"><div class="label">Velocity</div><div class="value">65–85</div></div>
-          <div class="card-stat"><div class="label">V-Break</div><div class="value">???</div></div>
-          <div class="card-stat"><div class="label">H-Break</div><div class="value">???</div></div>
+          <div class="card-stat"><div class="label">MPH</div><div class="value">65–85</div></div>
+          <div class="card-stat"><div class="label">Vertical</div><div class="value">Varies</div></div>
+          <div class="card-stat"><div class="label">Horizontal</div><div class="value">Varies</div></div>
         </div>
         <div class="card-diagram">
-          <!-- Knuckleball: overhead showing erratic path -->
-          <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Knuckleball movement diagram showing unpredictable erratic wobbling path">
-            <rect x="10" y="10" width="260" height="180" rx="8" fill="#0a1628" stroke="#243352" stroke-width="1"/>
-            <line x1="140" y1="20" x2="140" y2="180" stroke="#243352" stroke-width="1" stroke-dasharray="4,4"/>
-            <rect x="118" y="155" width="44" height="4" rx="1" fill="#94a3b8" opacity="0.5"/>
-            <text x="140" y="175" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="8">HOME PLATE</text>
-            <circle cx="140" cy="30" r="4" fill="#94a3b8" opacity="0.4"/>
-            <text x="140" y="22" text-anchor="middle" fill="#94a3b8" font-family="Newsreader,Georgia,serif" font-size="7">PITCHER</text>
-            <!-- Erratic wobbly path -->
-            <path d="M140,38 Q148,55 135,72 Q128,88 142,105 Q155,118 138,135 Q130,145 135,155" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="135,155 139,147 132,149" fill="#4ade80"/>
-            <!-- "???" annotations -->
-            <text x="160" y="65" fill="#4ade80" font-family="Newsreader,Georgia,serif" font-size="10" font-weight="700" opacity="0.6">?</text>
-            <text x="118" y="95" fill="#4ade80" font-family="Newsreader,Georgia,serif" font-size="10" font-weight="700" opacity="0.6">?</text>
-            <text x="160" y="125" fill="#4ade80" font-family="Newsreader,Georgia,serif" font-size="10" font-weight="700" opacity="0.6">?</text>
-            <text x="180" y="100" fill="#4ade80" font-family="Newsreader,Georgia,serif" font-size="8" font-weight="600">UNPREDICTABLE</text>
-          </svg>
-          <p class="diagram-caption">OVERHEAD VIEW: erratic, wobbling path</p>
+          <svg class="flight" viewBox="0 0 320 228" role="img"></svg>
+          <p class="diagram-caption">Watch the catcher adjust the mitt. The next pitch could flutter the other way.</p>
         </div>
         <div class="card-details">
           <div class="card-details-inner">
@@ -1000,15 +786,14 @@
   <div class="container">
     <div class="section-header">
       <h2>Pitch Comparison Tool</h2>
-      <p>Select two pitches to see how they differ in velocity, movement, and usage side by side.</p>
+      <p>Choose two pitches. Replay them in slow motion or drag the slider to see when their paths separate.</p>
     </div>
 
     <div class="compare-tool" id="compare-tool">
       <div class="compare-selectors">
         <div class="compare-select-wrapper">
           <select id="compare-select-a" data-panel="a" aria-label="Select pitch A for comparison">
-            <option value="">Select Pitch A</option>
-            <option value="four-seam">Four-Seam Fastball</option>
+            <option value="four-seam" selected>Four-Seam Fastball</option>
             <option value="two-seam">Two-Seam Fastball</option>
             <option value="cutter">Cutter</option>
             <option value="sinker">Sinker</option>
@@ -1023,7 +808,6 @@
         <span class="compare-vs">VS</span>
         <div class="compare-select-wrapper">
           <select id="compare-select-b" data-panel="b" aria-label="Select pitch B for comparison">
-            <option value="">Select Pitch B</option>
             <option value="four-seam">Four-Seam Fastball</option>
             <option value="two-seam">Two-Seam Fastball</option>
             <option value="cutter">Cutter</option>
@@ -1032,12 +816,29 @@
             <option value="slider">Slider</option>
             <option value="sweeper">Sweeper</option>
             <option value="changeup">Changeup</option>
-            <option value="splitter">Splitter</option>
+            <option value="splitter" selected>Splitter</option>
             <option value="knuckleball">Knuckleball</option>
           </select>
         </div>
       </div>
 
+      <figure class="flight-lab">
+        <div class="flight-tools">
+          <div role="group" aria-label="Viewing angle">
+            <button type="button" data-angle="side" aria-pressed="true">Side view</button>
+            <button type="button" data-angle="overhead" aria-pressed="false">Overhead</button>
+          </div>
+          <span>Right-handed pitcher</span>
+        </div>
+        <svg class="flight" viewBox="0 0 320 228" role="img"></svg>
+        <div class="flight-tools">
+          <button type="button" id="replay">▶︎ Replay</button>
+          <input type="range" min="0" max="1000" value="1000" aria-label="Pitch playback" id="flight-time">
+          <span id="flight-percent" aria-hidden="true">100%</span>
+        </div>
+        <figcaption aria-live="polite"></figcaption>
+      </figure>
+      <p class="flight-note">Illustrative paths and example speeds. Both balls leave the hand together. Vertical break shows how much less (+) or more (−) a pitch drops than a spinless ball.</p>
       <div class="compare-panels">
         <div class="compare-panel" id="compare-panel-a">
           <p class="panel-placeholder">Select a pitch to compare</p>
